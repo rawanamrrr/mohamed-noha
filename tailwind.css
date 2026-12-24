@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=Allura&family=Crimson+Text:wght@400;600;700&family=Amiri:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=block");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+
+    --card: transparent;
+    --card-foreground: 222.2 47.4% 11.2%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --ring: 215 20.2% 65.1%;
+  }
+}
+
+/* Arabic typography */
+/* (names use Aref Ruqaa calligraphy in Arabic)
+   "block": never show a substitute font while these load. src/fonts.ts fetches them early. */
+@font-face {
+  font-family: "XB Shafigh";
+  src: url("./src/fonts/XBShafigh.woff2") format("woff2"), url("./src/fonts/XBShafigh.ttf") format("truetype");
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "XB Shafigh";
+  src: url("./src/fonts/XBShafigh-Bold.woff2") format("woff2"), url("./src/fonts/XBShafigh-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: block;
+}
+
+/* Never fake a bold: the heading script only has a regular weight. */
+html {
+  font-synthesis: none;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] body * {
+  font-family: "XB Shafigh", "Amiri", "Times New Roman", serif;
+  letter-spacing: 0 !important;
+}
+
+/* Hide every browser's native "tap to play" button/UI on any unplayed video
+   (Safari and Chrome both show one by default on a controls-less <video>,
+   whether or not autoplay was attempted). We handle play/pause ourselves. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-panel,
+video::-internal-media-controls-overlay-cast-button {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  -webkit-appearance: none !important;
+}
+
+/* Soft bounce for the scroll hint in the hero (like the reference site) */
+@keyframes soft-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.animate-soft-bounce {
+  animation: soft-bounce 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-bounce {
+    animation: none;
+  }
+}
+
+html[lang="ar"] .font-names,
+html[lang="ar"] .font-names * {
+  font-family: "Aref Ruqaa", "XB Shafigh", serif;
+}
+
+/* Soft glowing monogram */
+@keyframes soft-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(244, 232, 204, 0.35)); }
+  50% { filter: drop-shadow(0 0 18px rgba(212, 175, 106, 0.72)); }
+}
+
+.animate-soft-glow {
+  animation: soft-glow 4s ease-in-out infinite;
+}
+
+/* Subtle royal Ken Burns zoom on the ballroom hero backdrop */
+@keyframes hero-kenburns {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.animate-hero-kenburns {
+  animation: hero-kenburns 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-glow {
+    animation: none;
+    filter: drop-shadow(0 0 10px rgba(244, 232, 204, 0.5));
+  }
+  .animate-hero-kenburns {
+    animation: none;
+  }
+}
