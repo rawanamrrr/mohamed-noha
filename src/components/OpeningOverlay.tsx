@@ -67,7 +67,7 @@ export const OpeningOverlay = ({ onStart }: { onStart?: () => void }) => {
         className={`absolute box-border caret-transparent h-full max-w-full object-cover outline-[3px] w-full inset-0 pointer-events-none transition-opacity duration-300 ${videoPlaying ? "opacity-0" : "opacity-100"}`}
       />
       {/* The seal scales with the cropped video, so this follows its lower edge at any screen size. */}
-      <p className="absolute font-heading text-stone-400 text-4xl box-border caret-transparent leading-10 outline-[3px] pointer-events-none text-center z-10 top-[min(50%+max(12.5vh,22.2vw)+5.5vh,100%-60px)] inset-x-0 md:text-stone-600">
+      <p className={`absolute font-heading text-[#5B1523]/85 text-4xl box-border caret-transparent leading-10 outline-[3px] pointer-events-none text-center z-10 top-[min(50%+max(12.5vh,22.2vw)+9.2vh,100%-60px)] inset-x-0 transition-opacity duration-300 ${started ? "opacity-0" : "opacity-100"}`}>
         {t("overlay.tapToOpen")}
       </p>
     </div>
