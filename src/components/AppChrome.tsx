@@ -174,7 +174,8 @@ export const AppChrome = () => {
       <audio
         ref={audioRef}
         src={MUSIC_SRC}
-        preload="auto"
+        // The opening video downloads first; the music streams in on the tap.
+        preload="metadata"
         loop
         playsInline
         className="box-border caret-transparent hidden outline-[3px]"
