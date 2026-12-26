@@ -2,7 +2,7 @@ import { HeroSection } from "@/sections/HeroSection";
 import { InvitationSection } from "@/sections/InvitationSection";
 import { CountdownSection } from "@/sections/CountdownSection";
 import { DayDetailsSection } from "@/sections/DayDetailsSection";
-import { ScheduleSection } from "@/sections/ScheduleSection";
+import { DovesSection } from "@/sections/DovesSection";
 import { DressCodeSection } from "@/sections/DressCodeSection";
 import { RsvpSection } from "@/sections/RsvpSection";
 import { FooterSection } from "@/sections/FooterSection";
@@ -14,7 +14,7 @@ export const MainContent = () => {
       <InvitationSection />
       <CountdownSection />
       <DayDetailsSection />
-      <ScheduleSection />
+      <DovesSection />
       <RsvpSection />
       <DressCodeSection />
       <FooterSection />
