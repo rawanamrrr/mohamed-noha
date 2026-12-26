@@ -1,5 +1,9 @@
-import heroFloral from "@/assets/hero-floral.webp";
-import heroFloralWide from "@/assets/hero-floral-wide.webp";
+import heroFrame from "@/assets/hero-frame.webp";
+import heroFrameTall from "@/assets/hero-frame-tall.webp";
+import heroFrameTablet from "@/assets/hero-frame-tablet.webp";
+import heroFrameLandscape from "@/assets/hero-frame-landscape.webp";
+import heroFrameWide from "@/assets/hero-frame-wide.webp";
+import { useScreenShape } from "@/sections/HeroSection/components/screenShape";
 
 export const INTRO_OPENED_EVENT = "intro:opened";
 export const INTRO_FINISHED_EVENT = "intro:finished";
@@ -8,16 +12,19 @@ export const INTRO_FINISHED_EVENT = "intro:finished";
 // becomes the other. --intro-height is the visible screen height, set by OpeningOverlay.
 export const HERO_HEIGHT = "h-screen h-[max(100svh,540px,var(--intro-height,0px))]";
 
-// Embossed floral card. The bottom melts into the cream of the next section.
-export const HeroVideo = () => {
-  return (
-    <picture>
-      <source media="(min-aspect-ratio: 1/1)" srcSet={heroFloralWide} />
-      <img
-        src={heroFloral}
-        alt=""
-        className="box-border block h-full w-full max-w-none object-cover pointer-events-none [@media(min-aspect-ratio:1/1)]:object-fill [mask-image:linear-gradient(to_bottom,#000_91%,transparent)]"
-      />
-    </picture>
-  );
+const FRAMES = {
+  tall: heroFrameTall,
+  phone: heroFrame,
+  tablet: heroFrameTablet,
+  landscape: heroFrameLandscape,
+  wide: heroFrameWide,
 };
+
+// Lace and pearl frame, always shown whole.
+export const HeroVideo = () => (
+  <img
+    src={FRAMES[useScreenShape()]}
+    alt=""
+    className="box-border block h-full w-full max-w-none object-fill pointer-events-none"
+  />
+);

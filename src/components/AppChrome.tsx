@@ -4,8 +4,7 @@ import { ToastList } from "@/components/ToastList";
 import { MusicButton } from "@/components/MusicButton";
 import { MainContent } from "@/sections/MainContent";
 import { OpeningOverlay } from "@/components/OpeningOverlay";
-
-const MUSIC_SRC = "https://lafincapremium.thedigitalyes.com/assets/intro-music-CzqJOUtA.mp3";
+import musicUrl from "@/assets/music.mp3";
 
 export const AppChrome = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -16,7 +15,7 @@ export const AppChrome = () => {
   // any attempt to play afterward needs to put it back first.
   const ensureSrc = (audio: HTMLAudioElement) => {
     if (!audio.src) {
-      audio.src = MUSIC_SRC;
+      audio.src = musicUrl;
       audio.load();
     }
   };
@@ -173,7 +172,7 @@ export const AppChrome = () => {
       ></section>
       <audio
         ref={audioRef}
-        src={MUSIC_SRC}
+        src={musicUrl}
         // The opening video downloads first; the music streams in on the tap.
         preload="metadata"
         loop

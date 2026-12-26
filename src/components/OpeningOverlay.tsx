@@ -1,17 +1,43 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/i18n";
 import { HERO_HEIGHT, INTRO_FINISHED_EVENT, INTRO_OPENED_EVENT } from "@/sections/HeroSection/components/HeroVideo";
+import { getScreenShape, useScreenShape } from "@/sections/HeroSection/components/screenShape";
 import introVideo from "@/assets/intro-video.mp4";
 import introPoster from "@/assets/intro-poster.webp";
+import introVideoTall from "@/assets/intro-video-tall.mp4";
+import introPosterTall from "@/assets/intro-poster-tall.webp";
+import introVideoTablet from "@/assets/intro-video-tablet.mp4";
+import introPosterTablet from "@/assets/intro-poster-tablet.webp";
+import introVideoLandscape from "@/assets/intro-video-landscape.mp4";
+import introPosterLandscape from "@/assets/intro-poster-landscape.webp";
 import introVideoWide from "@/assets/intro-video-wide.mp4";
 import introPosterWide from "@/assets/intro-poster-wide.webp";
 
-// Same switch as the hero picture: both videos end on exactly the hero image behind them.
-const WIDE_SCREEN = "(min-aspect-ratio: 1/1)";
+// One per hero picture: each video ends on exactly the hero image behind it.
+const VIDEOS = {
+  tall: introVideoTall,
+  phone: introVideo,
+  tablet: introVideoTablet,
+  landscape: introVideoLandscape,
+  wide: introVideoWide,
+};
+const POSTERS = {
+  tall: introPosterTall,
+  phone: introPoster,
+  tablet: introPosterTablet,
+  landscape: introPosterLandscape,
+  wide: introPosterWide,
+};
+// "Tap to open" sits just under the seal.
+const TAP_TOP = {
+  tall: "top-[71.7%]",
+  phone: "top-[71.7%]",
+  tablet: "top-[80%]",
+  landscape: "top-[calc(100%-60px)]",
+  wide: "top-[calc(100%-60px)]",
+};
 // The lace has left the screen by then; only its soft shadow is still fading.
 const HERO_STARTS_AT = 2.1;
-
-const pickVideo = () => (window.matchMedia(WIDE_SCREEN).matches ? introVideoWide : introVideo);
 
 // Keeps the whole video in memory, so the tap never waits for the network
 // (phones ignore preload="auto"). Falls back to normal streaming if that fails.
@@ -26,10 +52,11 @@ const loadVideo = (src: string) =>
     .catch(() => src));
 
 // Ask for it right away, ahead of the pictures further down the page.
-loadVideo(pickVideo());
+loadVideo(VIDEOS[getScreenShape()]);
 
+// Fills the screen the same way the hero picture does, so the two line up.
 const MEDIA_CLASS =
-  `absolute box-border caret-transparent ${HERO_HEIGHT} max-w-full outline-[3px] w-full top-0 inset-x-0 pointer-events-none`;
+  `absolute object-fill box-border caret-transparent ${HERO_HEIGHT} max-w-full outline-[3px] w-full top-0 inset-x-0 pointer-events-none`;
 
 export const OpeningOverlay = ({ onStart }: { onStart?: () => void }) => {
   const { t } = useLanguage();
@@ -40,10 +67,7 @@ export const OpeningOverlay = ({ onStart }: { onStart?: () => void }) => {
   const [closed, setClosed] = useState(false);
   const finishedRef = useRef(false);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const [wide, setWide] = useState(() => window.matchMedia(WIDE_SCREEN).matches);
-
-  // Fills the screen the same way the hero picture does, so the two line up.
-  const mediaClass = `${MEDIA_CLASS} ${wide ? "object-fill" : "object-cover"}`;
+  const shape = useScreenShape();
 
   const close = () => {
     if (finishedRef.current) return;
@@ -53,7 +77,7 @@ export const OpeningOverlay = ({ onStart }: { onStart?: () => void }) => {
     window.dispatchEvent(new Event(INTRO_FINISHED_EVENT));
   };
 
-  const videoSrc = wide ? introVideoWide : introVideo;
+  const videoSrc = VIDEOS[shape];
   useEffect(() => {
     if (started) return;
     let current = true;
@@ -79,7 +103,6 @@ export const OpeningOverlay = ({ onStart }: { onStart?: () => void }) => {
   useEffect(() => {
     if (started) return;
     const measure = () => {
-      setWide(window.matchMedia(WIDE_SCREEN).matches);
       document.documentElement.style.setProperty("--intro-height", `${overlayRef.current?.clientHeight ?? 0}px`);
     };
     measure();
@@ -157,18 +180,17 @@ export const OpeningOverlay = ({ onStart }: { onStart?: () => void }) => {
         controls={false}
         disablePictureInPicture
         disableRemotePlayback
-        className={mediaClass}
+        className={MEDIA_CLASS}
       ></video>
       {/* Stays on top of the video, pixel-identical to its first frame, and only
           fades away once the video is *actually* rendering frames - so there is
           a smooth crossfade instead of a flash/blank gap while it starts up. */}
       <img
-        src={wide ? introPosterWide : introPoster}
+        src={POSTERS[shape]}
         alt=""
-        className={`${mediaClass} transition-opacity duration-100 ${videoPlaying ? "opacity-0" : "opacity-100"}`}
+        className={`${MEDIA_CLASS} transition-opacity duration-100 ${videoPlaying ? "opacity-0" : "opacity-100"}`}
       />
-      {/* The seal scales with the cropped video, so this follows its lower edge at any screen size. */}
-      <p className={`absolute font-heading text-[#6F6A67] text-3xl box-border caret-transparent leading-10 outline-[3px] pointer-events-none text-center z-10 top-[min(50%+max(12.5vh,22.2vw)+9.2vh,100%-60px)] inset-x-0 transition-opacity duration-200 ${videoPlaying ? "opacity-0" : started ? "animate-pulse" : "opacity-100"}`}>
+      <p className={`absolute font-heading text-[#6F6A67] text-3xl box-border caret-transparent leading-10 outline-[3px] pointer-events-none text-center z-10 ${TAP_TOP[shape]} inset-x-0 transition-opacity duration-200 ${videoPlaying ? "opacity-0" : started ? "animate-pulse" : "opacity-100"}`}>
         {t("overlay.tapToOpen")}
       </p>
     </div>
