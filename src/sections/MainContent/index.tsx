@@ -9,7 +9,7 @@ import { FooterSection } from "@/sections/FooterSection";
 
 export const MainContent = () => {
   return (
-    <main className="bg-[#F5EFE6] box-border caret-transparent outline-[3px]">
+    <main className="bg-[#F8F0EE] box-border caret-transparent outline-[3px]">
       <HeroSection />
       <InvitationSection />
       <CountdownSection />

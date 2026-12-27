@@ -28,7 +28,7 @@ export const HeroRsvpButton = () => {
       variant="fade"
       duration={0.5}
       delay={0.6}
-      className="absolute text-[#5B1523]/80 items-center bg-transparent caret-transparent gap-x-2 flex flex-col outline-[3px] gap-y-0.5 text-center z-10 p-0 top-[75%] w-fit mx-auto inset-x-0 hover:text-[#5B1523] transition-colors cursor-pointer"
+      className="absolute text-[#1F0720] items-center bg-transparent caret-transparent gap-x-2 flex flex-col outline-[3px] gap-y-0.5 text-center z-10 p-0 top-[75%] w-fit mx-auto inset-x-0 hover:text-[#1F0720] transition-colors cursor-pointer"
     >
       <span
         onClick={scrollToRsvp}

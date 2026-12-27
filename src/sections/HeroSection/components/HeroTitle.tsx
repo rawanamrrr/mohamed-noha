@@ -25,9 +25,9 @@ const Lettering = ({ part }: LetteringProps) => {
 // Leaf branches meeting at a pearl, on a fine line.
 const LEAVES = [[13, -1], [20, 1], [27, -1], [34, 1], [41, -1], [48, 1]] as const;
 const Sprig = () => (
-  <svg viewBox="0 0 208 24" aria-hidden="true" fill="none" stroke="#9A6B5F" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="block h-auto w-[calc(var(--u)*21)]">
+  <svg viewBox="0 0 208 24" aria-hidden="true" fill="none" stroke="#A8749B" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="block h-auto w-[calc(var(--u)*21)]">
     <defs>
-      <linearGradient id="sprig-line"><stop stopColor="#9A6B5F" /><stop offset="1" stopColor="#9A6B5F" stopOpacity="0" /></linearGradient>
+      <linearGradient id="sprig-line"><stop stopColor="#A8749B" /><stop offset="1" stopColor="#A8749B" stopOpacity="0" /></linearGradient>
       <radialGradient id="sprig-pearl" cx=".36" cy=".32" r=".75"><stop stopColor="#fff" /><stop offset=".45" stopColor="#F3EAE1" /><stop offset="1" stopColor="#B9A493" /></radialGradient>
     </defs>
     {[1, -1].map((s) => (
@@ -48,9 +48,9 @@ const Sprig = () => (
 const GoldInk = () => (
   <svg aria-hidden="true" className="absolute h-0 w-0">
     <linearGradient id="name-gold" x2=".35" y2="1">
-      <stop stopColor="#B78F5D" />
-      <stop offset=".5" stopColor="#A57E4D" />
-      <stop offset="1" stopColor="#946D3E" />
+      <stop stopColor="#96703A" />
+      <stop offset=".5" stopColor="#835D2B" />
+      <stop offset="1" stopColor="#6E4A1E" />
     </linearGradient>
   </svg>
 );
@@ -66,14 +66,14 @@ export const HeroTitle = () => {
   const { t, lang } = useLanguage();
   return (
     <div
-      className="absolute inset-x-0 top-[21.5%] z-10 flex flex-col items-center text-center text-[#5B1523]"
+      className="absolute inset-x-0 top-[21.5%] z-10 flex flex-col items-center text-center text-[#1F0720]"
       style={{ "--u": "clamp(5.4px, min(1svh, 2.05vw), 10.5px)" } as CSSProperties}
     >
       <GoldInk />
-      <Reveal as="p" trigger="intro" duration={0.5} className="text-[calc(var(--u)*1.95)] uppercase leading-none tracking-[0.05em] text-[#5B1523]/85 rtl:text-[calc(var(--u)*2.7)]">
+      <Reveal as="p" trigger="intro" duration={0.5} className="text-[calc(var(--u)*1.95)] uppercase leading-none tracking-[0.05em] text-[#1F0720] rtl:text-[calc(var(--u)*2.7)]">
         {t("hero.weAreGettingMarried")}
       </Reveal>
-      <h1 className="mt-[calc(var(--u)*4)] flex flex-col font-names font-normal text-[#A57E4D] ltr:gap-[calc(var(--u)*1.6)] rtl:text-[calc(var(--u)*6.2)] rtl:leading-[1.3]">
+      <h1 className="mt-[calc(var(--u)*4)] flex flex-col font-names font-normal text-[#835D2B] ltr:gap-[calc(var(--u)*1.6)] rtl:text-[calc(var(--u)*6.2)] rtl:leading-[1.3]">
         {NAME_PARTS.map(({ part, key, delay, arabicSize }) => (
           <Reveal key={part} as="span" trigger="intro" variant="fade" duration={0.7} delay={delay} className={`block px-6 ${arabicSize}`}>
             {lang === "ar" ? (

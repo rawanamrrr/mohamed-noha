@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/i18n";
 import { HERO_HEIGHT, INTRO_FINISHED_EVENT, INTRO_OPENED_EVENT } from "@/sections/HeroSection/components/HeroVideo";
 import { getScreenShape, useScreenShape } from "@/sections/HeroSection/components/screenShape";
+import { HeroTint } from "@/sections/HeroSection/components/HeroTint";
 import introVideo from "@/assets/intro-video.mp4";
 import introPoster from "@/assets/intro-poster.webp";
 import introVideoTall from "@/assets/intro-video-tall.mp4";
@@ -168,7 +169,7 @@ export const OpeningOverlay = ({ onStart }: { onStart?: () => void }) => {
       ref={overlayRef}
       onClick={start}
       onTouchStart={start}
-      className={`cursor-pointer transition-opacity duration-700 ${closing ? "pointer-events-none opacity-0" : "opacity-100"} fixed touch-none overflow-hidden bg-[#F5EFE6] box-border caret-transparent outline-[3px] z-50 inset-0`}
+      className={`cursor-pointer transition-opacity duration-700 ${closing ? "pointer-events-none opacity-0" : "opacity-100"} fixed touch-none overflow-hidden bg-[#F8F0EE] box-border caret-transparent outline-[3px] z-50 inset-0`}
     >
       <video
         ref={videoRef}
@@ -190,7 +191,8 @@ export const OpeningOverlay = ({ onStart }: { onStart?: () => void }) => {
         alt=""
         className={`${MEDIA_CLASS} transition-opacity duration-100 ${videoPlaying ? "opacity-0" : "opacity-100"}`}
       />
-      <p className={`absolute font-heading text-[#6F6A67] text-3xl box-border caret-transparent leading-10 outline-[3px] pointer-events-none text-center z-10 ${TAP_TOP[shape]} inset-x-0 transition-opacity duration-200 ${videoPlaying ? "opacity-0" : started ? "animate-pulse" : "opacity-100"}`}>
+      <HeroTint />
+      <p className={`absolute font-heading text-[#1F0720] text-3xl box-border caret-transparent leading-10 outline-[3px] pointer-events-none text-center z-10 ${TAP_TOP[shape]} inset-x-0 transition-opacity duration-200 ${videoPlaying ? "opacity-0" : started ? "animate-pulse" : "opacity-100"}`}>
         {t("overlay.tapToOpen")}
       </p>
     </div>

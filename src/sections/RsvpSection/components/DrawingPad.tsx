@@ -3,7 +3,7 @@ import { useLanguage } from "@/i18n";
 
 type Point = { x: number; y: number };
 
-const COLORS = ["#000000", "#5B1523", "#C5A267", "#ef4444", "#3b82f6", "#8b5cf6"];
+const COLORS = ["#000000", "#1F0720", "#C5A267", "#ef4444", "#3b82f6", "#8b5cf6"];
 const WIDTHS = [2, 3, 5, 8];
 const HEIGHT = 240;
 
@@ -129,7 +129,7 @@ export const DrawingPad = ({ onChange }: DrawingPadProps) => {
   };
 
   const buttonClass =
-    "flex-1 rounded-md border border-[#5B1523]/20 bg-transparent py-2 text-xs text-[#4A101D]";
+    "flex-1 rounded-md border border-[#1F0720]/20 bg-transparent py-2 text-xs text-[#180418]";
 
   return (
     <div className="space-y-3">
@@ -141,19 +141,19 @@ export const DrawingPad = ({ onChange }: DrawingPadProps) => {
             onClick={() => setColor(c)}
             aria-label={c}
             aria-pressed={color === c}
-            className={`h-6 w-6 rounded-full border-2 ${color === c ? "scale-110 border-[#5B1523]" : "border-transparent"}`}
+            className={`h-6 w-6 rounded-full border-2 ${color === c ? "scale-110 border-[#1F0720]" : "border-transparent"}`}
             style={{ backgroundColor: c }}
           />
         ))}
       </div>
-      <div className="mx-auto flex w-fit items-center gap-2 rounded-full border border-[#5B1523]/15 bg-white/60 px-2 py-1">
+      <div className="mx-auto flex w-fit items-center gap-2 rounded-full border border-[#1F0720]/15 bg-white/60 px-2 py-1">
         {WIDTHS.map((w) => (
           <button
             key={w}
             type="button"
             onClick={() => setWidth(w)}
             aria-pressed={width === w}
-            className={`flex h-8 w-8 items-center justify-center rounded-full ${width === w ? "bg-[#5B1523]/10" : ""}`}
+            className={`flex h-8 w-8 items-center justify-center rounded-full ${width === w ? "bg-[#1F0720]/10" : ""}`}
           >
             <span
               className="rounded-full"
@@ -162,7 +162,7 @@ export const DrawingPad = ({ onChange }: DrawingPadProps) => {
           </button>
         ))}
       </div>
-      <div className="overflow-hidden rounded-lg border border-[#5B1523]/20 bg-white">
+      <div className="overflow-hidden rounded-lg border border-[#1F0720]/20 bg-white">
         <canvas
           ref={canvasRef}
           onPointerDown={start}

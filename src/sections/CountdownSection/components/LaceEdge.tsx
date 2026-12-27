@@ -7,14 +7,14 @@ type LaceEdgeProps = {
   pageColor: string;
 };
 
-const BURGUNDY = "#6C2738";
+const LILAC = "#B985AB";
 
 // Full-width lace strip. The pattern repeats seamlessly: once on phones, more on wider screens (--n).
 export const LaceEdge = ({ side, pageColor }: LaceEdgeProps) => {
   const top = side === "top";
   const fill = top
-    ? `linear-gradient(to bottom, ${pageColor} 47%, ${BURGUNDY} 47%)`
-    : `linear-gradient(to bottom, ${BURGUNDY} 53%, ${pageColor} 53%)`;
+    ? `linear-gradient(to bottom, ${pageColor} 47%, ${LILAC} 47%)`
+    : `linear-gradient(to bottom, ${LILAC} 53%, ${pageColor} 53%)`;
   return (
     <div
       aria-hidden="true"
