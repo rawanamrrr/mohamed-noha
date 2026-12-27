@@ -8,7 +8,7 @@ export const InvitationSection = () => {
     <section className="bg-[#F8F0EE] box-border caret-transparent outline-[3px] overflow-hidden px-6 py-16 md:px-12 md:py-24">
       <div className="box-border max-w-xs text-center mx-auto md:max-w-lg">
         <Reveal variant="scale">
-          <Swans className="block text-[#1F0720] w-[166px] h-auto mx-auto mb-4 md:w-56 md:mb-6" />
+          <Swans className="block text-[#B0709F] w-[166px] h-auto mx-auto mb-4 md:w-56 md:mb-6" />
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="font-heading text-[#1F0720] text-[26px] leading-[1] max-w-[190px] ltr:max-w-[230px] ltr:text-[38px] ltr:md:max-w-[330px] ltr:md:text-[54px] mx-auto mb-6 md:text-4xl md:leading-[1.05] md:max-w-[270px] rtl:max-w-none rtl:leading-normal">
